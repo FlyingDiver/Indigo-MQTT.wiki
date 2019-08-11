@@ -15,8 +15,7 @@ if mqttPlugin.isEnabled():
         'message_type':"#Test#" 
     }
     while True:
-        message_data = mqttPlugin.executeAction("fetchQueuedMessage", 
-           deviceId=1867973662, props=props, waitUntilDone=True)
+        message_data = mqttPlugin.executeAction("fetchQueuedMessage", deviceId=1867973662, props=props, waitUntilDone=True)
         if message_data == None: 
             return
         indigo.server.log("Queue Fetch, version = {}, message_type = {}, topic_string = {}".format(message_data["version"], message_data["message_type"], message_data["topic_string"]))
