@@ -1,8 +1,10 @@
-This feature allows Python scripts, or other plugins, to get MQTT messages asynchronously. So here's an example. 
+This feature allows Python scripts, or other plugins, to get MQTT messages asynchronously. 
 
 Pick a topic/payload that you want to handle in a script. Set up a trigger for that topic, matching topic components as necessary. Use the "Queue Last Message for Dispatch" MQTT Action. You will need to provide a message type (aka "Unique Identifier"). Something that applies to this message only, or any other message that you want to handle identically. That's all for the Trigger.
 
-Now you need a script. This can be embedded or external. I recommend an embedded script for low-frequency messages, or any message that will take more than a second or two to process. Embedded scripts will need to be triggered by an event or a schedule. Or it could be a plugin. Here's an example:
+Now you need a script. This can be embedded or external. I recommend an embedded script for low-frequency messages, or any message that will take more than a second or two to process. Embedded scripts will need to be triggered by an event or a schedule. Or it could be a plugin. 
+
+Here's an example:
 
 ```
 import json
